@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+// Define functions
+int add(int a, int b) { return a + b; }
+int sub(int a, int b) { return a - b; }
+int mul(int a, int b) { return a * b; }
+int divide(int a, int b) { 
+    if (b != 0) return a / b; 
+    else {
+        printf("Error: Division by zero!\n");
+        return 0;
+    }
+}
+
+int main() {
+    int x, y, choice;
+    
+    // Array of function pointers
+    int (*operations[4])(int, int) = {add, sub, mul, divide};
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &x, &y);
+
+    printf("\nChoose Operation:\n");
+    printf("0. Addition\n");
+    printf("1. Subtraction\n");
+    printf("2. Multiplication\n");
+    printf("3. Division\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    if (choice >= 0 && choice < 4) {
+        int result = operations[choice](x, y);  // call using pointer
+        printf("Result: %d\n", result);
+    } else {
+        printf("Invalid choice!\n");
+    }
+
+    return 0;
+}
